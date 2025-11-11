@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prime Auto Detail | Mobile Auto Detailing</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Prime Auto Detail - Professional mobile & home-based auto detailing. Serving Pleasanton, Dublin, Livermore & San Ramon. Call/Text (925) 240-3865." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Montserrat", Arial, sans-serif;
+      background: #0f172a;
+      color: #f9fafb;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(15,23,42,0.95);
+      border-bottom: 1px solid rgba(148,163,184,0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      font-size: 1.1rem;
+    }
+
+    .logo span {
+      color: #38bdf8;
+    }
+
+    .nav-links a {
+      margin-left: 1.25rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .btn-primary {
+      background: #38bdf8;
+      color: #0f172a;
+    }
+
+    .btn-outline {
+      border: 1px solid #e5e7eb;
+      color: #e5e7eb;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2rem;
+      align-items: center;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.7);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #9ca3af;
+      margin-bottom: 1rem;
+    }
+
+    .hero-tagline {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .hero-image {
+      border-radius: 1.25rem;
+      background: radial-gradient(circle at top left, #1d4ed8, #020617);
+      min-height: 230px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image::before {
+      content: "";
+      position: absolute;
+      inset: 12%;
+      border-radius: 999px;
+      border: 1px solid rgba(248,250,252,0.08);
+    }
+
+    .car-shape {
+      width: 80%;
+      height: 55%;
+      border-radius: 999px;
+      border: 1px solid rgba(248,250,252,0.16);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+      background: linear-gradient(120deg, #020617, #111827, #0f172a);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .car-light {
+      position: absolute;
+      top: 45%;
+      right: 6%;
+      width: 40px;
+      height: 14px;
+      background: radial-gradient(circle at 20% 50%, #fefefe, #f97316 65%, transparent 70%);
+      border-radius: 999px;
+      filter: blur(1px);
+    }
+
+    .discount-tag {
+      position: absolute;
+      bottom: 1.2rem;
+      left: 1.2rem;
+      background: #ef4444;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    /* SECTIONS */
+    section {
+      margin-top: 3rem;
+    }
+
+    section h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+    }
+
+    section p.section-subtitle {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 1rem;
+      padding: 1.1rem 1.1rem 1.15rem;
+      border: 1px solid rgba(148,163,184,0.3);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-top: 0.15rem;
+    }
+
+    .price-row span:first-child {
+      color: #9ca3af;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: #e5e7eb;
+      margin-top: 0.65rem;
+    }
+
+    .tagline-line {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.7);
+      margin-right: 0.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .stack {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .stack p {
+      font-size: 0.88rem;
+      color: #e5e7eb;
+    }
+
+    .contact-card {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 1rem;
+      align-items: center;
+      background: #020617;
+      border-radius: 1.25rem;
+      padding: 1.25rem 1.35rem;
+      border: 1px solid rgba(148,163,184,0.35);
+      margin-top: 1rem;
+    }
+
+    .contact-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-card p {
+      font-size: 0.86rem;
+      color: #e5e7eb;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(148,163,184,0.35);
+      padding: 1.25rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    footer span {
+      color: #e5e7eb;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .hero-image {
+        order: -1;
+      }
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header>
+    <div class="nav">
+      <div class="logo">
+        <span>PRIME</span> AUTO DETAIL
+      </div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#areas">Service Area</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <div class="hero-badge">Professional Mobile &amp; Home-Based Auto Detailing</div>
+        <h1 class="hero-title">Restore • Protect • Shine</h1>
+        <p class="hero-subtitle">ULTIMATE AUTOMOTIVE PERFECTION</p>
+        <p class="hero-tagline">
+          Experience the difference with <strong>Prime Auto Detail</strong>.  
+          Mobile detailing that comes to your driveway — perfect for busy Bay Area drivers.
+        </p>
+
+        <div class="hero-actions">
+          <a href="tel:+19252403865" class="btn btn-primary">Call / Text (925) 240-3865</a>
+          <a href="#services" class="btn btn-outline">View Services &amp; Pricing</a>
+        </div>
+
+        <p class="hero-note">🎉 <strong>20% OFF</strong> your first full detail when you mention this website.</p>
+      </div>
+
+      <div class="hero-image">
+        <div class="car-shape">
+          <div class="car-light"></div>
+        </div>
+        <div class="discount-tag">20% OFF FIRST FULL DETAIL</div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <h2>Detailing Packages</h2>
+      <p class="section-subtitle">Transparent pricing for every vehicle size. All services are performed on-site at your home or workplace.</p>
+
+      <div class="grid-3">
+        <!-- Full Detail + Wax -->
+        <div class="card">
+          <h3>Full Detail + Wax</h3>
+          <p class="tagline-line">Inside &amp; Out • Best Value</p>
+
+          <div class="price-row"><span>Compact</span><span><strong>$160</strong></span></div>
+          <div class="price-row"><span>Mid-size</span><span><strong>$175</strong></span></div>
+          <div class="price-row"><span>SUV / Truck</span><span><strong>$200</strong></span></div>
+
+          <p>
+            Includes: full interior vacuum &amp; wipe-down, upholstery shampoo or leather clean,
+            door jambs, interior &amp; exterior windows, exterior wash, clay bar (as needed),
+            and hand wax or sealant.
+          </p>
+        </div>
+
+        <!-- Interior Only -->
+        <div class="card">
+          <h3>Interior Only</h3>
+          <p class="tagline-line">Deep Clean • Fresh Cabin</p>
+
+          <div class="price-row"><span>Compact</span><span><strong>$115</strong></span></div>
+          <div class="price-row"><span>Mid-size</span><span><strong>$145</strong></span></div>
+          <div class="price-row"><span>SUV / Truck</span><span><strong>$175</strong></span></div>
+
+          <p>
+            Includes: thorough vacuum, carpet &amp; mat shampoo or steam clean, leather
+            conditioning, console &amp; dash clean, and interior windows for a like-new feel.
+          </p>
+        </div>
+
+        <!-- Exterior Only -->
+        <div class="card">
+          <h3>Exterior Only</h3>
+          <p class="tagline-line">Gloss &amp; Protection</p>
+
+          <div class="price-row"><span>Compact</span><span><strong>$60</strong></span></div>
+          <div class="price-row"><span>Mid-size</span><span><strong>$75</strong></span></div>
+          <div class="price-row"><span>SUV / Truck</span><span><strong>$90</strong></span></div>
+
+          <p>
+            Includes: hand wash, wheel &amp; tire cleaning, bug &amp; tar removal, light clay
+            (if needed), hand wax or spray sealant, and exterior windows.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD-ONS / WHY US -->
+    <section id="pricing">
+      <h2>Add-Ons &amp; Enhancements</h2>
+      <p class="section-subtitle">Customize any package with these popular upgrades.</p>
+
+      <div class="stack">
+        <div>
+          <span class="pill">Engine bay clean – $15</span>
+          <span class="pill">Pet hair removal – $30</span>
+          <span class="pill">Odor / ozone treatment – $50</span>
+          <span class="pill">Paint polish / correction – $50</span>
+        </div>
+
+        <p>
+          Every vehicle is treated with care using quality products and safe techniques.
+          We focus on details others miss — from door jambs and vents to the final wipe of
+          your glass and trim.
+        </p>
+      </div>
+    </section>
+
+    <!-- SERVICE AREA -->
+    <section id="areas">
+      <h2>Mobile Service Area</h2>
+      <p class="section-subtitle">
+        Prime Auto Detail proudly serves the Tri-Valley and surrounding communities.
+      </p>
+      <p>
+        • Pleasanton<br />
+        • Dublin<br />
+        • Livermore<br />
+        • San Ramon
+      </p>
+      <p style="margin-top:0.8rem; font-size:0.88rem; color:#9ca3af;">
+        Not sure if you’re in our range? Text us a quick photo of your vehicle and your
+        location and we’ll let you know within minutes.
+      </p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h2>Book Your Detail</h2>
+      <p class="section-subtitle">
+        Fast responses. Simple scheduling. Text a photo of your car for the quickest quote.
+      </p>
+
+      <div class="contact-card">
+        <div>
+          <h3>Call or Text</h3>
+          <p>
+            Phone: <a href="tel:+19252403865"><strong>(925) 240-3865</strong></a><br />
+            Instagram: <a href="https://instagram.com/primeautodetail786" target="_blank">@primeautodetail786</a>
+          </p>
+          <div class="contact-actions">
+            <a href="tel:+19252403865" class="btn btn-primary">Call / Text Now</a>
+            <a href="https://instagram.com/primeautodetail786" target="_blank" class="btn btn-outline">Message on Instagram</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>Quick Quote Form</h3>
+          <p>Copy this text and send it by SMS or Instagram DM:</p>
+          <p style="font-size:0.82rem; margin-top:0.4rem; background:#020617; padding:0.6rem 0.7rem; border-radius:0.6rem; border:1px solid rgba(148,163,184,0.4);">
+            “Hi, I’d like a detail. My car is a [year/make/model], I’m in [city], and I’m
+            interested in [Full Detail + Wax / Interior Only / Exterior Only]. When is your
+            next available appointment?”
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Prime Auto Detail</span> • Professional Mobile &amp; Home-Based Auto Detailing • Serving Pleasanton, Dublin, Livermore &amp; San Ramon
+  </footer>
+</body>
+</html>
+
